@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bella Vita - Salão de Beleza & Estética</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset e configurações gerais */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #fefefe;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Cabeçalho */
+        header {
+            background: 
+                linear-gradient(rgba(168, 117, 129, 0.7), rgba(168, 117, 129, 0.8)),
+                url('https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo {
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            letter-spacing: 2px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .tagline {
+            font-size: 1.8rem;
+            font-style: italic;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+            margin-bottom: 30px;
+        }
+        
+        .header-btn {
+            display: inline-block;
+            background-color: #D4AF8E;
+            color: #5D4037;
+            padding: 14px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        .header-btn:hover {
+            background-color: #C19A6B;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+        
+        /* Navegação */
+        nav {
+            background-color: #5D4037;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-logo {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            font-size: 1.1rem;
+        }
+        
+        .nav-links a:hover {
+            color: #D4AF8E;
+        }
+        
+        /* Seções */
+        section {
+            padding: 80px 0;
+        }
+        
+        h2 {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #5D4037;
+            font-size: 2.5rem;
+            position: relative;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        h2:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #D4AF8E;
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+        
+        /* Sobre Nós */
+        .about {
+            background-color: #f9f5f2;
+        }
+        
+        .about-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 50px;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+            max-width: 600px;
+            font-size: 1.1rem;
+            text-align: left;
+        }
+        
+        .about-text p {
+            margin-bottom: 20px;
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            max-width: 500px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Serviços */
+        .services {
+            background-color: white;
+        }
+        
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .service-image {
+            height: 220px;
+            overflow: hidden;
+        }
+        
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .service-card:hover .service-image img {
+            transform: scale(1.1);
+        }
+        
+        .service-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .service-icon {
+            font-size: 2.5rem;
+            color: #A87581;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .service-title {
+            font-size: 1.5rem;
+            color: #5D4037;
+            margin-bottom: 15px;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .service-description {
+            margin-bottom: 20px;
+            flex-grow: 1;
+            text-align: center;
+            color: #666;
+        }
+        
+        .service-price {
+            color: #A87581;
+            font-size: 1.4rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        
+        .service-btn {
+            display: inline-block;
+            background-color: #A87581;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            text-align: center;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .service-btn:hover {
+            background-color: #966A75;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(168, 117, 129, 0.3);
+        }
+        
+        /* Equipa */
+        .team {
+            background-color: #f9f5f2;
+        }
+        
+        .team-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .team-member {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            text-align: center;
+        }
+        
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .member-image {
+            height: 300px;
+            overflow: hidden;
+        }
+        
+        .member-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .team-member:hover .member-image img {
+            transform: scale(1.1);
+        }
+        
+        .member-info {
+            padding: 25px;
+        }
+        
+        .member-name {
+            font-size: 1.4rem;
+            color: #5D4037;
+            margin-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .member-role {
+            color: #A87581;
+            font-weight: 500;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .member-bio {
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        /* Galeria */
+        .gallery {
+            background-color: white;
+        }
+        
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            height: 250px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        /* Contatos */
+        .contact {
+            background-color: #f9f5f2;
+        }
+        
+        .contact-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            justify-content: center;
+        }
+        
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .contact-info h3 {
+            color: #5D4037;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 1.8rem;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .contact-details {
+            margin-bottom: 30px;
+        }
+        
+        .contact-details p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-size: 1.1rem;
+        }
+        
+        .contact-details i {
+            margin-right: 15px;
+            color: #A87581;
+            width: 25px;
+            font-size: 1.2rem;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        
+        .social-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: #A87581;
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            font-size: 1.3rem;
+            transition: transform 0.3s ease, background-color 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            transform: translateY(-5px);
+        }
+        
+        .social-icon.facebook:hover {
+            background-color: #3b5998;
+        }
+        
+        .social-icon.instagram:hover {
+            background-color: #e4405f;
+        }
+        
+        .social-icon.tiktok:hover {
+            background-color: #000000;
+        }
+        
+        .social-icon.whatsapp:hover {
+            background-color: #25D366;
+        }
+        
+        .map {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        
+        .map iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 350px;
+            border: none;
+        }
+        
+        .whatsapp-btn {
+            display: inline-block;
+            background-color: #25D366;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: background-color 0.3s ease;
+            width: 100%;
+            text-align: center;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+        }
+        
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(37, 211, 102, 0.4);
+        }
+        
+        /* Rodapé */
+        footer {
+            background-color: #5D4037;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #D4AF8E;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+            }
+            
+            .nav-links {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-links li {
+                margin: 5px 10px;
+            }
+            
+            .about-content, .contact-content {
+                flex-direction: column;
+            }
+            
+            .logo {
+                font-size: 2.8rem;
+            }
+            
+            .tagline {
+                font-size: 1.4rem;
+            }
+            
+            .services-container, .team-container {
+                grid-template-columns: 1fr;
+            }
+            
+            header {
+                padding: 60px 0;
+            }
+            
+            .gallery-container {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <header>
+        <div class="container">
+            <h1 class="logo">Bella Vita</h1>
+            <p class="tagline">Salão de Beleza & Estética</p>
+            <p class="tagline">Realçando sua beleza natural</p>
+            <a href="#servicos" class="header-btn">Conheça Nossos Serviços</a>
+        </div>
+    </header>
+    
+    <!-- Navegação -->
+    <nav>
+        <div class="container nav-container">
+            <div class="nav-logo">Bella Vita</div>
+            <ul class="nav-links">
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#equipa">Equipa</a></li>
+                <li><a href="#galeria">Galeria</a></li>
+                <li><a href="#contactos">Contactos</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Sobre Nós -->
+    <section class="about" id="sobre">
+        <div class="container">
+            <h2>Sobre Nós</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>No Bella Vita, acreditamos que cada pessoa tem uma beleza única que merece ser realçada. Com mais de 10 anos de experiência no mercado, nosso salão oferece serviços de alta qualidade em um ambiente acolhedor e relaxante.</p>
+                    <p>Nossa missão é proporcionar uma experiência transformadora, onde nossos clientes não apenas saem mais bonitos, mas também mais confiantes e revitalizados.</p>
+                    <p>Utilizamos apenas produtos de alta qualidade e seguimos as mais recentes tendências da beleza, sempre adaptando-as ao estilo e personalidade de cada cliente.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://s2-g1.glbimg.com/4fMB-nGvhIXQiVKNPJqy1_0GsWQ=/0x0:1700x1065/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2018/V/W/3evpFpQrKpfgONvdUYgg/salao.png" alt="Interior do Salão Bella Vita">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Serviços -->
+    <section class="services" id="servicos">
+        <div class="container">
+            <h2>Nossos Serviços</h2>
+            <div class="services-container">
+                <!-- Corte e Penteado -->
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://i.pinimg.com/736x/14/90/d7/1490d754f19f5475e1006c96e698190f.jpg" alt="Corte e Penteado">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-cut"></i>
+                        </div>
+                        <h3 class="service-title">Corte e Penteado</h3>
+                        <p class="service-description">Cortes modernos e personalizados, penteados para ocasiões especiais e tratamentos capilares.</p>
+                        <div class="service-price">A partir de 350 MT</div>
+                        <a href="https://wa.me/258841234567?text=Olá! Gostaria de agendar um corte/penteado" class="service-btn">
+                            <i class="fab fa-whatsapp"></i> Agendar
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Coloração -->
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://loveteebraidsnbeautysupplies.com/wp-content/uploads/2023/05/Bohemian-Knotless-braids-Hair-Salon-in-brooklyn-center-mn-african-hair-braiding-hair-braiding-near-me-braiding-shops-near-me.jpg" alt="Coloração">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3 class="service-title">Coloração</h3>
+                        <p class="service-description">Mechas, reflexos, tonalização e coloração completa com produtos de alta qualidade.</p>
+                        <div class="service-price">A partir de 500 MT</div>
+                        <a href="https://wa.me/258841234567?text=Olá! Gostaria de agendar um serviço de coloração" class="service-btn">
+                            <i class="fab fa-whatsapp"></i> Agendar
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Manicure e Pedicure -->
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://i.ytimg.com/vi/v9Riz69TiB0/hq720.jpg?sqp=-oaymwE7CK4FEIIDSFryq4qpAy0IARUAAAAAGAElAADIQj0AgKJD8AEB-AH8CYAC0AWKAgwIABABGHIgRyg-MA8=&rs=AOn4CLCEPWoKiW3nXT0Un-IyKCjHB6nSXQ" alt="Manicure e Pedicure">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-hand-sparkles"></i>
+                        </div>
+                        <h3 class="service-title">Manicure & Pedicure</h3>
+                        <p class="service-description">Cuidados completos para mãos e pés, incluindo esmaltação em gel e tradicional.</p>
+                        <div class="service-price">A partir de 250 MT</div>
+                        <a href="https://wa.me/258841234567?text=Olá! Gostaria de agendar manicure/pedicure" class="service-btn">
+                            <i class="fab fa-whatsapp"></i> Agendar
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Maquilhagem -->
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://i.pinimg.com/736x/c0/70/4a/c0704a30073fcec4ca603f4ba248d791.jpg" alt="Maquilhagem">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3 class="service-title">Maquilhagem</h3>
+                        <p class="service-description">Maquilhagem social, artística e para eventos especiais (noivas, formatura, etc.).</p>
+                        <div class="service-price">A partir de 400 MT</div>
+                        <a href="https://wa.me/258841234567?text=Olá! Gostaria de agendar maquilhagem" class="service-btn">
+                            <i class="fab fa-whatsapp"></i> Agendar
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Tratamentos Faciais -->
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Tratamentos Faciais">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-spa"></i>
+                        </div>
+                        <h3 class="service-title">Tratamentos Faciais</h3>
+                        <p class="service-description">Limpeza de pele, hidratação, rejuvenescimento e tratamentos personalizados.</p>
+                        <div class="service-price">A partir de 600 MT</div>
+                        <a href="https://wa.me/258841234567?text=Olá! Gostaria de agendar tratamento facial" class="service-btn">
+                            <i class="fab fa-whatsapp"></i> Agendar
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Depilação -->
+                <div class="service-card">
+                    <div class="service-image">
+                        <img src="https://pellomenos.com.br/wp-content/uploads/2018/05/101.png" alt="Depilação">
+                    </div>
+                    <div class="service-content">
+                        <div class="service-icon">
+                            <i class="fas fa-feather-alt"></i>
+                        </div>
+                        <h3 class="service-title">Depilação</h3>
+                        <p class="service-description">Depilação com cera quente e fria, linha e técnicas modernas para todas as áreas.</p>
+                        <div class="service-price">A partir de 200 MT</div>
+                        <a href="https://wa.me/258841234567?text=Olá! Gostaria de agendar depilação" class="service-btn">
+                            <i class="fab fa-whatsapp"></i> Agendar
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Equipa -->
+    <section class="team" id="equipa">
+        <div class="container">
+            <h2>Nossa Equipa</h2>
+            <div class="team-container">
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="https://images.unsplash.com/photo-1580618672591-eb180b1a973f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Maria Santos">
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Maria Santos</h3>
+                        <p class="member-role">Diretora & Hair Stylist</p>
+                        <p class="member-bio">Com 15 anos de experiência, Maria é especialista em cortes modernos e coloração avançada.</p>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="https://s2-g1.glbimg.com/svmyhAmkd7gPjtj4t7capuqGKLU=/0x0:933x933/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_59edd422c0c84a879bd37670ae4f538a/internal_photos/bs/2023/6/B/O545uITkOaRXHpqy4R5w/343411425-779159856833171-8689190196467663329-n.webp" alt="Ana Pereira">
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Ana Pereira</h3>
+                        <p class="member-role">Especialista em Maquilhagem</p>
+                        <p class="member-bio">Ana transforma rostos com sua técnica impecável, especializada em maquilhagem para noivas.</p>
+                    </div>
+                </div>
+                
+                <div class="team-member">
+                    <div class="member-image">
+                        <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80" alt="Sofia Mendes">
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">Sofia Mendes</h3>
+                        <p class="member-role">Esteticista</p>
+                        <p class="member-bio">Sofia é especialista em tratamentos faciais e corporais, com formação em dermatocosmética.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Galeria -->
+    <section class="gallery" id="galeria">
+        <div class="container">
+            <h2>Galeria</h2>
+            <div class="gallery-container">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Corte de Cabelo">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Maquilhagem">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://play-lh.googleusercontent.com/b_cA80ZTAr6bChOwYqz-eHOU_KPT_kGhl1oiJVH3xSdSqg95_BJ5p4iRqRhjn0Cckpw" alt="Manicure">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1559599101-f09722fb4948?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Coloração">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Tratamento Facial">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.pinimg.com/1200x/78/ed/6c/78ed6c6670f2a0a2a45ee385c9473acb.jpg" alt="Depilação">
+                </div>
+                 <div class="gallery-item">
+                    <img src="https://i.pinimg.com/736x/f4/62/75/f4627512cce376c7c0692eda71359285.jpg" alt="Depilação">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Contatos -->
+    <section class="contact" id="contactos">
+        <div class="container">
+            <h2>Contactos</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Entre em Contato</h3>
+                    <div class="contact-details">
+                        <p><i class="fas fa-phone"></i> +258 84 123 4567</p>
+                        <p><i class="fas fa-envelope"></i> info@bellavita.co.mz</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Av. 25 de Setembro, Maputo</p>
+                        <p><i class="fas fa-clock"></i> Segunda a Sábado: 8h-19h</p>
+                    </div>
+                    
+                    <a href="https://wa.me/258841234567" class="whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> Agendar pelo WhatsApp
+                    </a>
+                    
+                    <div class="social-links">
+                        <a href="https://facebook.com/bellavita" class="social-icon facebook" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://instagram.com/bellavita" class="social-icon instagram" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://tiktok.com/@bellavita" class="social-icon tiktok" target="_blank">
+                            <i class="fab fa-tiktok"></i>
+                        </a>
+                        <a href="https://wa.me/258841234567" class="social-icon whatsapp" target="_blank">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3587.965346105012!2d32.57120231502937!3d-25.96898398354715!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1ee69b203b8b5c3d%3A0x63e70296f7a53b1e!2sMaputo%2C%20Mozambique!5e0!3m2!1sen!2s!4v1649872345678!5m2!1sen!2s" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Rodapé -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Bella Vita</h3>
+                    <p>Salão de Beleza & Estética</p>
+                    <p>Realçando sua beleza natural desde 2013</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Serviços</h3>
+                    <ul class="footer-links">
+                        <li><a href="#servicos">Corte e Penteado</a></li>
+                        <li><a href="#servicos">Coloração</a></li>
+                        <li><a href="#servicos">Manicure & Pedicure</a></li>
+                        <li><a href="#servicos">Maquilhagem</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contactos</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-phone"></i> +258 84 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@bellavita.co.mz</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Av. 25 de Setembro, Maputo</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Bella Vita Salão de Beleza. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
